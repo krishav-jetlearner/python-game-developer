@@ -22,11 +22,16 @@ def draw():
     for i in all_actors:
         i.draw()
     if gameover == True:
+        screen.blit(("background2"),(0,0))
         message = "Game over"
         screen.draw.text(message,center = (500,300),fontsize = 50,color = (235,184,193))
+    if level == end_level:
+        screen.blit(("background2"),(0,0))
+        message = "YOU WON"
+        screen.draw.text(message,center = (500,300),fontsize = 50,color = (41,75,125))
         
 def update():
-    global actor, animation_list
+    global animation_list
     animation_list = []
     for i in all_actors:
         i.anchor = ("center","bottom")
@@ -34,6 +39,7 @@ def update():
         animation_list.append(animation)
         if i.y > 600:
             game_over()
+        
 def make_actors():
     global actors, level, num, level_actor, distance, all_actors, xvalue
     level_actor = ["paperimg"]
@@ -42,12 +48,12 @@ def make_actors():
         choice_actors = random.choice(actors)
         level_actor.append(choice_actors)
         num += 1
+    random.shuffle(level_actor)
     length = len(level_actor)
     gaps = length + 1
     distance = WIDTH / gaps
     for i in level_actor:
         xvalue += distance
-        print(xvalue)
         actor = Actor(i)
         actor.pos = (xvalue,50)
         all_actors.append(actor)
@@ -62,8 +68,13 @@ def on_mouse_down(pos):
             else:
                 game_over()
 def reset():
-    pass
-                
+    global level_actor, level, all_actors, animation_list
+    level += 1
+    if level <= end_level:
+        level_actor = []
+        animation_list = []
+        all_actors = []
+        make_actors()
 make_actors()
 print(level_actor)
 pgzrun.go()
